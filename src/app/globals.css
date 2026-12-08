@@ -1,0 +1,247 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/*
+  Yacine Dahua — jetons de design
+  housing  #F3F4F5  blanc du boîtier des caméras (fond)
+  ink      #000000  écran, armoire, titres
+  graphite #3B4047  texte courant
+  steel    #5D646D  texte secondaire
+  signal   #E10600  rouge Dahua : actions, voyant REC
+  seal     #B8912F  doré : uniquement le badge « agréé par l'État »
+  whatsapp #25D366  uniquement le bouton WhatsApp
+*/
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+
+  --color-housing: var(--housing);
+  --color-panel: var(--panel);
+  --color-ink: var(--ink);
+  --color-graphite: var(--graphite);
+  --color-steel: var(--steel);
+  --color-line: var(--line);
+  --color-signal: var(--signal);
+  --color-seal: var(--seal);
+  --color-whatsapp: var(--whatsapp);
+
+  --font-sans: var(--font-body);
+  --font-heading: var(--font-body);
+
+  /* Échelle typographique (14 / 16 / 18 / 21 / 24 / 36 / 48 / 72) */
+  --text-display: var(--size-display);
+  --text-display--line-height: var(--leading-display);
+  --text-title: var(--size-title);
+  --text-title--line-height: var(--leading-title);
+  --text-lead: clamp(1.125rem, 1rem + 0.45vw, 1.3125rem);
+  --text-lead--line-height: var(--leading-lead);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --housing: #f3f4f5;
+  --panel: #ffffff;
+  --ink: #000000;
+  --graphite: #3b4047;
+  --steel: #5d646d;
+  --line: #d9dce0;
+  --signal: #e10600;
+  --seal: #b8912f;
+  --whatsapp: #25d366;
+
+  --background: var(--housing);
+  --foreground: var(--ink);
+  --card: var(--panel);
+  --card-foreground: var(--ink);
+  --popover: var(--panel);
+  --popover-foreground: var(--ink);
+  --primary: var(--signal);
+  --primary-foreground: #ffffff;
+  --secondary: #e6e8eb;
+  --secondary-foreground: var(--ink);
+  --muted: #e6e8eb;
+  --muted-foreground: var(--steel);
+  --accent: #e6e8eb;
+  --accent-foreground: var(--ink);
+  --destructive: #c40500;
+  --border: var(--line);
+  --input: var(--line);
+  --ring: var(--ink);
+  --radius: 0.375rem;
+
+  /* Interlignage et approche : le latin se serre, l'arabe a besoin d'air
+     et ne doit jamais être espacé (les lettres doivent rester liées). */
+  --size-display: clamp(2.5rem, 1.3rem + 3.4vw, 4rem);
+  --size-title: clamp(2rem, 1.35rem + 2.1vw, 3rem);
+  --leading-display: 0.98;
+  --leading-title: 1.04;
+  --leading-lead: 1.5;
+  --leading-body: 1.6;
+  --tracking-display: -0.018em;
+  --wdth-display: 118;
+  --wdth-title: 112;
+}
+
+html[lang="fr"] {
+  --font-body: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+}
+
+html[lang="ar"] {
+  /* Archivo (latin seulement, sans police de repli) puis Noto Kufi Arabic */
+  --font-body: var(--font-archivo-latin), var(--font-kufi), ui-sans-serif, system-ui, sans-serif;
+  /* Les lettres coufiques sont plus larges : titres plus petits */
+  --size-display: clamp(2.125rem, 1.2rem + 2.6vw, 3.25rem);
+  --size-title: clamp(1.75rem, 1.2rem + 1.6vw, 2.5rem);
+  --leading-display: 1.32;
+  --leading-title: 1.4;
+  --leading-lead: 1.85;
+  --leading-body: 1.9;
+  --tracking-display: 0;
+}
+
+@utility font-display {
+  font-weight: 800;
+  font-variation-settings: "wdth" var(--wdth-display);
+  letter-spacing: var(--tracking-display);
+  text-wrap: balance;
+}
+
+@utility font-title {
+  font-weight: 800;
+  font-variation-settings: "wdth" var(--wdth-title);
+  letter-spacing: var(--tracking-display);
+  text-wrap: balance;
+}
+
+@utility leading-body {
+  line-height: var(--leading-body);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    @apply font-sans;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  /* Sur téléphone, la barre d'actions fixe ne doit pas cacher l'élément qui reçoit le focus */
+  @media (width < 48rem) {
+    html {
+      scroll-padding-bottom: 6rem;
+    }
+  }
+  body {
+    @apply bg-background text-graphite antialiased;
+    line-height: var(--leading-body);
+  }
+  h1,
+  h2,
+  h3 {
+    @apply text-ink;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  :where(a, button, [role="button"], summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+  }
+}
+
+/* ——— Écran de surveillance (hero) ——— */
+
+/* Une chaîne s'allume : ligne horizontale qui s'ouvre, puis l'image se stabilise */
+@keyframes channel-on {
+  0% {
+    opacity: 0;
+    transform: scaleY(0.015);
+    filter: brightness(3) saturate(0);
+  }
+  40% {
+    opacity: 1;
+    transform: scaleY(1);
+    filter: brightness(1.8) saturate(0.4);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@keyframes rec-blink {
+  50% {
+    opacity: 0.15;
+  }
+}
+
+.channel-feed {
+  animation: channel-on 620ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--channel, 0) * 150ms + 200ms);
+  transform-origin: center;
+}
+
+/* Trois clignotements (≈ 4 s) puis voyant fixe : rien ne clignote plus de 5 s (WCAG 2.2.2) */
+.rec-dot {
+  animation: rec-blink 1.4s steps(1, end) 3;
+}
+
+/* Visionneuse photo sur fond noir : le contour de focus passe en blanc.
+   Hors couche, pour l'emporter sur outline-none du bouton. */
+.photo-viewer :focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+/* Texte incrusté façon OSD d'enregistreur : blanc cerné de noir, chiffres fixes */
+.osd {
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+  text-shadow:
+    0 0 1px #000,
+    0 0 2px #000,
+    1px 1px 0 #000;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
