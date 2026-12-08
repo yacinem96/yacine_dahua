@@ -39,7 +39,6 @@ Le script écrit dans `src/assets/` et produit aussi l'icône du site et l'image
 
 ## À compléter avec le client
 
-- Liens exacts des pages Facebook et TikTok (pour l'instant : une recherche « yacine dahua »).
 - Lien Google Maps précis du magasin (pour l'instant : recherche par adresse).
 - Horaires d'ouverture, si le client souhaite les afficher.
 - Une photo plus grande de l'armoire réseau (`images/t1.jpg` ne fait que 720 px de large) : elle illustre les prestations et paraît un peu floue sur grand écran.
