@@ -1,7 +1,6 @@
-import { dictionaries, localePath, type Locale } from "@/i18n";
-import { site } from "@/lib/site";
+import { dictionaries, type Locale } from "@/i18n";
+import { buildJsonLd } from "@/lib/structured-data";
 import { Hero } from "./hero";
-import { images } from "./images";
 import { MobileActionBar } from "./mobile-action-bar";
 import { Process } from "./process";
 import { Products } from "./products";
@@ -13,27 +12,8 @@ import { Works } from "./works";
 
 export function LandingPage({ locale }: { locale: Locale }) {
   const t = dictionaries[locale];
-
   // Fiche « commerce local » pour Google
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Store",
-    name: site.name,
-    description: t.meta.description,
-    url: new URL(localePath[locale], site.url).toString(),
-    image: new URL(images.store.src, site.url).toString(),
-    logo: new URL(images.logo.src, site.url).toString(),
-    telephone: site.phones.map((phone) => phone.tel),
-    email: site.email,
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: site.address.street,
-      addressLocality: site.address.city,
-      addressRegion: site.address.region,
-      addressCountry: site.address.country,
-    },
-    brand: ["Dahua", "Hikvision"].map((name) => ({ "@type": "Brand", name })),
-  };
+  const jsonLd = buildJsonLd(locale);
 
   return (
     <>

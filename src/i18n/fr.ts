@@ -1,8 +1,9 @@
 export const fr = {
   meta: {
-    title: "Yacine Dahua | Caméras de surveillance et alarmes à Boufarik",
+    // Le mot-clé avant la marque : c'est ce que Google lit en premier. Moins de 160 caractères pour la description.
+    title: "Caméras de surveillance et alarmes à Boufarik, Blida | Yacine Dahua",
     description:
-      "Vente, installation et réparation de caméras de surveillance, alarmes, visiophones et digicodes Dahua et Hikvision à Boufarik. Appelez le 0771 026 917 ou écrivez-nous sur WhatsApp.",
+      "Vente, installation et réparation de caméras de surveillance, alarmes et visiophones Dahua et Hikvision à Boufarik (Blida). Appel au 0771 026 917 ou WhatsApp.",
     ogLocale: "fr_DZ",
   },
   nav: {

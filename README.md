@@ -44,8 +44,15 @@ node scripts/optimize-images.mjs
 
 Le script écrit dans `src/assets/` et produit aussi l'icône du site et l'image de partage (WhatsApp, Facebook) à partir de `images/prestation.png`.
 
+## Référencement Google
+
+- Titre et description de la page : `meta` dans `src/i18n/fr.ts` et `src/i18n/ar.ts`.
+- Fiche du magasin lue par Google (schema.org) : `src/lib/structured-data.ts`. La tester avec le [Rich Results Test](https://search.google.com/test/rich-results).
+- **Google Search Console** : ajouter une propriété « Préfixe d'URL » avec l'adresse du site, choisir la validation « Balise HTML » et copier uniquement le code du `content="…"`. Le mettre dans la variable Netlify `GOOGLE_SITE_VERIFICATION`, relancer un déploiement, cliquer sur « Valider ». Soumettre ensuite `sitemap.xml` dans Search Console.
+
 ## À compléter avec le client
 
-- Lien Google Maps précis du magasin (pour l'instant : recherche par adresse).
-- Horaires d'ouverture, si le client souhaite les afficher.
+- Lien Google Maps précis du magasin (pour l'instant : recherche par adresse). À reporter aussi dans `src/lib/structured-data.ts` (`hasMap`), avec les coordonnées GPS (`geo`).
+- Horaires d'ouverture, si le client souhaite les afficher (et `openingHoursSpecification` dans `src/lib/structured-data.ts`).
+- Communes et wilayas où le client se déplace pour installer (`areaServed`, et à citer dans les textes).
 - Une photo plus grande de l'armoire réseau (`images/t1.jpg` ne fait que 720 px de large) : elle illustre les prestations et paraît un peu floue sur grand écran.
