@@ -32,7 +32,7 @@ export const fr = {
   },
   hero: {
     seal: "Agréé par l'État",
-    title: "Caméras de surveillance et alarmes à Boufarik",
+    title: "Caméras de surveillance et alarmes",
     lead: "Vente, installation et réparation de matériel Dahua et Hikvision. On pose vos caméras, et vous les regardez en direct sur votre téléphone.",
     monitorLabel: "Le magasin et des installations réalisées, présentés comme sur un écran de surveillance",
     channels: ["Magasin", "Écran de contrôle", "Coffret mural", "Caméra 5MP"],

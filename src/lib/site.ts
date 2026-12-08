@@ -1,6 +1,4 @@
 // Coordonnées du magasin : une seule source pour toute la page.
-// Les liens Facebook / TikTok pointent vers une recherche tant que
-// les adresses exactes des pages ne sont pas connues.
 
 export const site = {
   name: "Yacine Dahua",
@@ -22,8 +20,8 @@ export const site = {
     "https://www.google.com/maps/search/?api=1&query=" +
     encodeURIComponent("Yacine Dahua, Rue des Frères Retal, Boufarik"),
   social: {
-    facebook: "https://www.facebook.com/search/top?q=yacine%20dahua",
-    tiktok: "https://www.tiktok.com/search?q=yacine%20dahua",
+    facebook: "https://www.facebook.com/installation.camera.surveillance",
+    tiktok: "https://www.tiktok.com/@www.installation900",
   },
 } as const;
 
