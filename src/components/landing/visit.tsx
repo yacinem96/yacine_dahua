@@ -51,7 +51,7 @@ export function Visit({ t }: { t: Dictionary }) {
                 <p dir="ltr" className="w-fit text-lg font-semibold text-ink">
                   {site.address.street}
                   <br />
-                  {site.address.city}
+                  {site.address.city}, {site.address.region}
                 </p>
                 <a
                   href={site.mapsUrl}
