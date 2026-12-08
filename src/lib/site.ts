@@ -2,7 +2,8 @@
 
 export const site = {
   name: "Yacine Dahua",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  // Sur Netlify, URL (adresse principale du site, nom de domaine compris) est fournie pendant le build
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? process.env.URL ?? "http://localhost:3000",
   phones: [
     { display: "0771 026 917", tel: "+213771026917" },
     { display: "0550 446 065", tel: "+213550446065" },

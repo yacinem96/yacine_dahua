@@ -23,7 +23,8 @@ const nextConfig: NextConfig = {
 export default function config(phase: string): NextConfig {
   // L'adresse du site est figée dans les pages au moment du build (liens de partage, sitemap, Google)
   // La config est chargée deux fois pendant le build : la variable évite d'afficher l'avertissement en double
-  if (phase === PHASE_PRODUCTION_BUILD && !process.env.NEXT_PUBLIC_SITE_URL && !process.env.SITE_URL_WARNED) {
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? process.env.URL;
+  if (phase === PHASE_PRODUCTION_BUILD && !siteUrl && !process.env.SITE_URL_WARNED) {
     process.env.SITE_URL_WARNED = "1";
     console.warn(
       "\n⚠ NEXT_PUBLIC_SITE_URL n'est pas défini : les liens canoniques, l'image de partage et le sitemap " +

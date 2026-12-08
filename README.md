@@ -11,11 +11,18 @@ npm run dev     # http://localhost:3000
 npm run build   # build de production (pages statiques)
 ```
 
-Pour la mise en ligne, définir l'adresse du site **avant** `npm run build` : elle est écrite dans les pages au moment du build (liens canoniques, image de partage, `sitemap.xml`, `robots.txt`). Sans elle, le build affiche un avertissement et ces liens pointent vers `localhost`. Le plus simple est un fichier `.env.production` à la racine :
+L'adresse du site est écrite dans les pages au moment du build (liens canoniques, image de partage, `sitemap.xml`, `robots.txt`). Sur Netlify, elle est prise automatiquement. Ailleurs, la définir **avant** `npm run build`, par exemple dans un fichier `.env.production` à la racine ; sans elle, le build affiche un avertissement et ces liens pointent vers `localhost` :
 
 ```bash
 NEXT_PUBLIC_SITE_URL=https://www.exemple.dz
 ```
+
+## Mise en ligne (Netlify)
+
+Le site est déployé par Netlify à partir de la branche `main` du dépôt GitHub : chaque push sur `main` le reconstruit et le met en ligne. Les réglages de build sont dans `netlify.toml`.
+
+- **Adresse** : Netlify fournit l'adresse principale du site pendant le build (variable `URL`), nom de domaine personnalisé compris. Après avoir ajouté ou changé le domaine, relancer un déploiement pour que les liens canoniques et le sitemap le prennent.
+- **Forcer une autre adresse** : définir `NEXT_PUBLIC_SITE_URL` dans Netlify (Project configuration > Environment variables), puis relancer un déploiement.
 
 ## Où modifier quoi
 

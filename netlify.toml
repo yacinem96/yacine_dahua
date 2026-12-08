@@ -1,0 +1,8 @@
+# Déploiement Netlify. Next.js est détecté tout seul : Netlify ajoute son adaptateur
+# (@netlify/plugin-nextjs) à chaque build, il ne faut pas l'installer ni le figer ici.
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "24"
